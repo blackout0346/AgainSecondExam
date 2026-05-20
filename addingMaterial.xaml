@@ -1,0 +1,67 @@
+﻿<Window x:Class="AgainSecondExam.addingMaterial"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:AgainSecondExam"
+        mc:Ignorable="d"
+        Title="Добавление/Редактирование материалов" Height="450" Width="800" Background="#ABCFCE">
+    <Window.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Comic Sans MS"></Setter>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="FontFamily" Value="Comic Sans MS"></Setter>
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="FontFamily" Value="Comic Sans MS"></Setter>
+        </Style>
+    </Window.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="80"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+            <RowDefinition Height="60"></RowDefinition>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition></ColumnDefinition>
+            <ColumnDefinition></ColumnDefinition>
+        </Grid.ColumnDefinitions>
+        <StackPanel Orientation="Horizontal" Grid.Row="0">
+            <Image Source="/Images/Мозаика.png"></Image>
+            <TextBlock x:Name="addingoredit" Text="Мозайка" VerticalAlignment="Center"></TextBlock>
+    
+        </StackPanel>
+        <StackPanel Grid.Row="1" Grid.ColumnSpan="2" >
+                <TextBlock Text="Название материала"></TextBlock>
+                <TextBox x:Name="NameMaterial" ></TextBox>
+                <TextBlock Text="Тип материала"></TextBlock>
+            <ComboBox x:Name="TypeMaterial">
+                <TextBlock>Пластичные материалы</TextBlock>
+                <TextBlock>Добавка</TextBlock>
+                <TextBlock>Электролит</TextBlock>
+                <TextBlock>Глазурь</TextBlock>
+                <TextBlock>Пигмент</TextBlock>
+            </ComboBox>
+                <TextBlock Text="Цена единицы материала"></TextBlock>
+            <TextBox x:Name="PriceOne" PreviewTextInput="PriceOne_PreviewTextInput" ></TextBox>
+                <TextBlock Text="Количество на складе"></TextBlock>
+            <TextBox x:Name="CountsinStorage" PreviewTextInput="PriceOne_PreviewTextInput" ></TextBox>
+                <TextBlock Text="Минимальное количество"></TextBlock>
+            <TextBox x:Name="MinCounts"  PreviewTextInput="PriceOne_PreviewTextInput" ></TextBox>
+                <TextBlock Text="Количество в упаковке"></TextBlock>
+            <TextBox  x:Name="Countsinbox" PreviewTextInput="PriceOne_PreviewTextInput" ></TextBox>
+                <TextBlock Text="Единица измерения"></TextBlock>
+            <ComboBox x:Name="EdMin"  >
+                <TextBlock>Л</TextBlock>
+                <TextBlock>ГР</TextBlock>
+                <TextBlock>ТОНН</TextBlock>
+                <TextBlock>КГ</TextBlock>
+            </ComboBox>
+            </StackPanel>
+
+
+        <Button Grid.Row="2" Grid.Column="0" Content="Принять" Background="#546F94" Click="Button_Click"></Button>
+        <Button Grid.Row="2" Grid.Column="1" Content="Выйти" Background="#546F94" Click="Button_Click_1"></Button>
+    </Grid>
+</Window>
